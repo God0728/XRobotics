@@ -4,20 +4,20 @@ import rtde_receive
 
 from xrobotoolkit_teleop.hardware.interface.robotiq_gripper import RobotiqGripper
 
-LEFT_ROBOT_IP = "192.168.50.55"
-RIGHT_ROBOT_IP = "192.168.50.195"
+LEFT_ROBOT_IP = "192.168.56.101"
+RIGHT_ROBOT_IP = "192.168.50.195" #need to be changed according to the network setup
 
 SERVO_TIME = 0.017
 LOOKAHEAD_TIME = 0.1
 SERVO_GAIN = 300.0
-MAX_VELOCITY = 0.5
-MAX_ACCELERATION = 1.0
+MAX_VELOCITY = 0.3 #default 0.5
+MAX_ACCELERATION = 0.5 #default 1.0
 
-GRIPPER_FORCE = 128
-GRIPPER_SPEED = 255
+GRIPPER_FORCE = 32
+GRIPPER_SPEED = 64
 CONTROLLER_DEADZONE = 0.1
 
-LEFT_INITIAL_JOINT_DEG = np.array([165.26, -47.50, 118.93, -38.96, 87.51, 149.56])
+LEFT_INITIAL_JOINT_DEG = np.array([189.20,-21.22,-48.39,-157.33,58.46, 241.34])
 RIGHT_INITIAL_JOINT_DEG = np.array([193.53, -164.17, -114.02, 58.01, 101.87, -138.40])
 
 
@@ -49,7 +49,7 @@ class URController:
         print(f"Connected to UR robot at {robot_ip}")
 
         self.gripper = RobotiqGripper()
-        self.gripper.connect(robot_ip, 63352)
+        self.gripper.connect(robot_ip, 30002)
         print("Gripper connected.")
 
     def reset(self):

@@ -305,7 +305,7 @@ class RobotiqGripper:
 
 
 if __name__ == "__main__":
-    ip = "192.168.50.195"
+    ip = "192.168.56.101"
 
     def log_info(gripper):
         print(
